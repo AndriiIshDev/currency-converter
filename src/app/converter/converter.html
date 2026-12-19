@@ -1,0 +1,29 @@
+<div class="card">
+  <h1>Конвертер валют</h1>
+
+  <input type="number" min="0" [ngModel]="amount()" (ngModelChange)="amount.set($event ?? 0)" />
+
+  <div class="row">
+    <select [ngModel]="from()" (ngModelChange)="from.set($event); loadRate()">
+      @for (o of options(); track o[0]) {
+        <option [value]="o[0]">{{ o[0] }} — {{ o[1] }}</option>
+      }
+    </select>
+
+    <button (click)="swap()" aria-label="Поменять валюты местами">⇄</button>
+
+    <select [ngModel]="to()" (ngModelChange)="to.set($event); loadRate()">
+      @for (o of options(); track o[0]) {
+        <option [value]="o[0]">{{ o[0] }} — {{ o[1] }}</option>
+      }
+    </select>
+  </div>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else if (result() !== null) {
+    <p class="result">
+      {{ amount() }} {{ from() }} = <strong>{{ result()?.toFixed(2) }} {{ to() }}</strong>
+    </p>
+  }
+</div>

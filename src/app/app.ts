@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Converter } from './converter/converter';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [Converter],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
