@@ -1,9 +1,9 @@
 <main class="card">
-  <h1>Конвертер валют</h1>
-  <p class="subtitle">Актуальные курсы валют</p>
+  <h1>Currency Converter</h1>
+  <p class="subtitle">Up-to-date exchange rates</p>
 
   <label class="field">
-    <span>Сумма</span>
+    <span>Amount</span>
     <input
       type="number"
       min="0"
@@ -15,7 +15,7 @@
 
   <div class="row">
     <label class="field">
-      <span>Из</span>
+      <span>From</span>
       <select [ngModel]="from()" (ngModelChange)="from.set($event); loadRate()">
         @for (o of options(); track o[0]) {
           <option [value]="o[0]">{{ o[0] }} — {{ o[1] }}</option>
@@ -23,10 +23,10 @@
       </select>
     </label>
 
-    <button class="swap" (click)="swap()" aria-label="Поменять валюты местами">⇄</button>
+    <button class="swap" (click)="swap()" aria-label="Swap currencies">⇄</button>
 
     <label class="field">
-      <span>В</span>
+      <span>To</span>
       <select [ngModel]="to()" (ngModelChange)="to.set($event); loadRate()">
         @for (o of options(); track o[0]) {
           <option [value]="o[0]">{{ o[0] }} — {{ o[1] }}</option>

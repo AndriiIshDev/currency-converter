@@ -27,7 +27,7 @@ export class Converter implements OnInit {
   ngOnInit() {
     this.currencyService.getCurrencies().subscribe({
       next: (c) => this.currencies.set(c),
-      error: () => this.error.set('Не удалось загрузить список валют'),
+      error: () => this.error.set('Failed to load the currency list'),
     });
     this.loadRate();
   }
@@ -39,7 +39,7 @@ export class Converter implements OnInit {
         const same = this.from() === this.to();
         this.rate.set(same ? 1 : (r.rates[this.to()] ?? null));
       },
-      error: () => this.error.set('Не удалось получить курс'),
+      error: () => this.error.set('Failed to get the exchange rate'),
     });
   }
 
